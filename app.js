@@ -15,7 +15,8 @@ app.get("/employees/:id", (req, res) => {
   const { id } = req.params;
   const employee = employees.find((e) => e.id === +id);
 
-  res.send(employee);
+  if (employee) res.send(employee);
+  else res.sendStatus(404);
 });
 
 export default app;
